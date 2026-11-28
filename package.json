@@ -14,6 +14,7 @@
     "serve": "node tools/serve.mjs",
     "start": "node build-all.mjs && node tools/serve.mjs",
     "test": "node --test tools/tests/*.test.mjs && node tools/check.mjs && node tools/check-i18n.mjs",
+    "test:appearance": "node tools/browser-appearance-check.mjs",
     "test:browser": "node tools/browser-check.mjs",
     "test:perf": "node tools/performance-check.mjs",
     "artwork:social": "node tools/export-social.mjs",

@@ -17,6 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/brand/favicon-nova.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/brand/app-icon-nova.png">
+<script src="../assets/js/appearance.js"></script>
 <link rel="stylesheet" href="../assets/css/nova.css">
 <link rel="preload" href="../assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -96,6 +97,15 @@
         <a class="themes__all" href="../../../index.html">All themes <svg class="ic " data-icon="arrowUpRight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
       </div>
     </div>
+          <div class="learner-profile" data-menu>
+    <button class="nav__link" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true" aria-label="Learner profile"><svg class="ic " data-icon="user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.7-3.4 3.4-5.2 7-5.2s6.3 1.8 7 5.2"/></svg><span class="learner-profile__label">Profile</span><svg class="ic " data-icon="chevronDown" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9.5 6 6 6-6"/></svg></button>
+    <div class="menu-panel learner-profile__panel" data-menu-panel hidden>
+      <p class="menu-panel__title">Your learning</p>
+      <a class="menu-panel__link" href="../saved/index.html">Saved courses</a>
+      <a class="menu-panel__link" href="../learn/designing-interfaces-that-scale/index.html">Sample classroom</a>
+      <button type="button" class="appearance-toggle" role="switch" aria-checked="false" data-theme-toggle><span>Dark theme</span><span class="appearance-toggle__track" aria-hidden="true"></span></button>
+    </div>
+  </div>
           <a class="nav__locale" href="../ar/mentors/index.html" data-language-switch="ar" hreflang="ar" aria-label="Switch to Arabic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span lang="ar" dir="rtl">العربية</span></a>
           <a class="btn btn--ghost btn--sm nav__login" href="../contact/index.html">Say hello</a>
           <a class="btn btn--primary btn--sm nav__cta" href="../courses/index.html">Explore courses</a>
@@ -126,6 +136,7 @@
         <p class="drawer__label mono">Templates</p><ul class="drawer__themes"><li><a href="../../../01-nova-academy/dist/index.html" aria-current="true">Nova<small>Light · playful</small></a></li><li><a href="../../../02-atelier-academy/dist/index.html" >Atelier<small>Paper · editorial</small></a></li><li><a href="../../../03-aero-academy/dist/index.html" >Aero<small>Dark · cinematic</small></a></li><li><a href="../../../04-folio-landing/dist/index.html" >Folio<small>Bright · conversion</small></a></li></ul>
       </nav>
       <div class="drawer__foot">
+        <button type="button" class="appearance-toggle" role="switch" aria-checked="false" data-theme-toggle><span>Dark theme</span><span class="appearance-toggle__track" aria-hidden="true"></span></button>
         <a class="nav__locale" href="../ar/mentors/index.html" data-language-switch="ar" hreflang="ar" aria-label="Switch to Arabic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18-5-5-5-13 0-18Z"/></svg><span lang="ar" dir="rtl">العربية</span></a>
         <a class="btn btn--ghost btn--block" href="../contact/index.html">Say hello</a>
         <a class="btn btn--primary btn--block" href="../courses/index.html">Explore courses</a>

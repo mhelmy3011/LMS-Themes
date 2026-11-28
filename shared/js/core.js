@@ -32,18 +32,24 @@
     window.addEventListener('scroll', onScroll, { passive: true });
 
     /* dropdown menus: hover intent on pointer:fine, click/keyboard everywhere */
-    $$('[data-menu]').forEach(function (menu) {
+    var menus = $$('[data-menu]');
+    var openMenus = new Map();
+    menus.forEach(function (menu, index) {
       var trigger = $('[data-menu-trigger]', menu);
       var panel = $('[data-menu-panel]', menu);
       if (!trigger || !panel) return;
       var timer;
 
       function setOpen(open) {
+        clearTimeout(timer);
         trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
         panel.hidden = !open;
         menu.classList.toggle('is-open', open);
+        if (open) openMenus.set(menu, { trigger: trigger, close: function () { setOpen(false); } });
+        else openMenus.delete(menu);
       }
-      if(!panel.id)panel.id='menu-'+$$('[data-menu]').indexOf(menu);trigger.setAttribute('aria-controls',panel.id);
+      if (!panel.id) panel.id = 'menu-' + index;
+      trigger.setAttribute('aria-controls', panel.id);
       setOpen(false);
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
@@ -62,16 +68,14 @@
       menu.addEventListener('focusout', function (e) {
         if (!menu.contains(e.relatedTarget)) setOpen(false);
       });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && trigger.getAttribute('aria-expanded') === 'true') {
-          if(!panel.id)panel.id='menu-'+$$('[data-menu]').indexOf(menu);trigger.setAttribute('aria-controls',panel.id);
-      setOpen(false);
-          trigger.focus();
-        }
-      });
-      document.addEventListener('click', function (e) {
-        if (!menu.contains(e.target)) setOpen(false);
-      });
+    });
+    // One document listener per event, regardless of the number of dropdowns.
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      openMenus.forEach(function (state) { state.close(); state.trigger.focus(); });
+    });
+    document.addEventListener('click', function (e) {
+      openMenus.forEach(function (state, menu) { if (!menu.contains(e.target)) state.close(); });
     });
 
     /* mobile drawer */
@@ -192,6 +196,7 @@
     $$('[data-tabset]').forEach(function (set) {
       var btns = $$('[data-tab]', set);
       if (!btns.length) return;
+      var panels = $$('[data-panel]').filter(function (p) { return p.getAttribute('data-panel-group') === set.getAttribute('data-tabset'); });
       function select(id, focus) {
         btns.forEach(function (b) {
           var on = b.getAttribute('data-tab') === id;
@@ -199,11 +204,7 @@
           b.tabIndex = on ? 0 : -1;
           if (on) { placeIndicator(set, b); if (focus) b.focus(); }
         });
-        $$('[data-panel]').forEach(function (p) {
-          if (p.getAttribute('data-panel-group') === set.getAttribute('data-tabset')) {
-            p.hidden = p.getAttribute('data-panel') !== id;
-          }
-        });
+        panels.forEach(function (p) { p.hidden = p.getAttribute('data-panel') !== id; });
       }
       btns.forEach(function (b, i) {
         b.addEventListener('click', function () { select(b.getAttribute('data-tab')); });
@@ -264,8 +265,11 @@
           dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx ? 'true' : 'false'); });
         }
       }
+      var syncPending = false;
       track.addEventListener('scroll', function () {
-        window.requestAnimationFrame(sync);
+        if (syncPending) return;
+        syncPending = true;
+        window.requestAnimationFrame(function () { syncPending = false; sync(); });
       }, { passive: true });
       dots.forEach(function (d, i) {
         d.addEventListener('click', function () {
@@ -312,11 +316,18 @@
       var params=new URLSearchParams(location.search),state={tag:(params.get(key)||'all').toLowerCase(),q:params.get('q')||'',level:params.get('level')||'',price:params.get('price')||'',sort:params.get('sort')||''};
       if(input)input.value=state.q;if(level)level.value=state.level;if(price)price.value=state.price;if(sort)sort.value=state.sort;
       counts.forEach(function(n){n.setAttribute('role','status');n.setAttribute('aria-live','polite');n.setAttribute('aria-atomic','true');});
+      // Static catalogue metadata is indexed once, not read from the DOM on every key.
+      var metadata=new Map(items.map(function(it){return [it,{text:(it.getAttribute('data-text')||it.textContent||'').toLowerCase(),tags:(it.getAttribute('data-tags')||'').toLowerCase().split(/\s+/),level:it.getAttribute('data-level'),price:Number(it.getAttribute('data-price')),duration:Number(it.getAttribute('data-duration'))}];}));
+      var order=items.slice(),lastSort='';
       function apply(){
-        var order=items.slice();if(state.sort)order.sort(function(a,b){if(state.sort==='title')return (a.getAttribute('data-text')||a.textContent.trim()).localeCompare(b.getAttribute('data-text')||b.textContent.trim(),I.locale);var k=state.sort==='duration'?'data-duration':'data-price';return Number(a.getAttribute(k))-Number(b.getAttribute(k));});
-        order.forEach(function(it){it.parentNode.appendChild(it);});
-        var matches=order.filter(function(it){var tags=(it.getAttribute('data-tags')||'').toLowerCase().split(/\s+/),text=(it.getAttribute('data-text')||it.textContent||'').toLowerCase();return(state.tag==='all'||tags.indexOf(state.tag)>-1)&&(!state.q||text.indexOf(state.q.toLowerCase().trim())>-1)&&(!state.level||it.getAttribute('data-level')===state.level)&&(!state.price||(state.price==='free'?Number(it.getAttribute('data-price'))===0:Number(it.getAttribute('data-price'))>0));});
-        var filtered=state.tag!=='all'||state.q||state.level||state.price,visible=matches.slice(0,filtered?Infinity:limit);items.forEach(function(it){it.hidden=visible.indexOf(it)===-1;});counts.forEach(function(n){n.textContent=num(matches.length);});if(empty)empty.hidden=matches.length!==0;
+        if(state.sort!==lastSort){
+          order=items.slice();
+          if(state.sort)order.sort(function(a,b){var x=metadata.get(a),y=metadata.get(b);return state.sort==='title'?x.text.localeCompare(y.text,I.locale):state.sort==='duration'?x.duration-y.duration:x.price-y.price;});
+          order.forEach(function(it){it.parentNode.appendChild(it);});lastSort=state.sort;
+        }
+        var query=state.q.toLowerCase().trim();
+        var matches=order.filter(function(it){var m=metadata.get(it);return(state.tag==='all'||m.tags.indexOf(state.tag)>-1)&&(!query||m.text.indexOf(query)>-1)&&(!state.level||m.level===state.level)&&(!state.price||(state.price==='free'?m.price===0:m.price>0));});
+        var filtered=state.tag!=='all'||state.q||state.level||state.price,visible=matches.slice(0,filtered?Infinity:limit),visibleSet=new Set(visible);items.forEach(function(it){var hidden=!visibleSet.has(it);if(it.hidden!==hidden)it.hidden=hidden;});counts.forEach(function(n){n.textContent=num(matches.length);});if(empty)empty.hidden=matches.length!==0;
         if(more){more.hidden=filtered||visible.length>=matches.length;more.textContent=tr('Show {count} more courses',{count:num(Math.min(12,matches.length-visible.length))});}
         if(group)$$('[data-facet]',group).forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-facet').toLowerCase()===state.tag));});
         var url=new URL(location.href);[[key,state.tag==='all'?'':state.tag],['q',state.q],['level',state.level],['price',state.price],['sort',state.sort]].forEach(function(pair){if(pair[1])url.searchParams.set(pair[0],pair[1]);else url.searchParams.delete(pair[0]);});try{history.replaceState(null,'',url);}catch(e){}

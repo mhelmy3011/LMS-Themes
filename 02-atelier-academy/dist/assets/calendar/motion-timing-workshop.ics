@@ -4,9 +4,9 @@ PRODID:-//Web Academy//Learning Demo//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:s4@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261109T115000Z
-DTEND:20261109T132000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261128T115000Z
+DTEND:20261128T132000Z
 SUMMARY:Motion timing workshop (demo)
 DESCRIPTION:A hands-on session on easing\, choreography and the disciplin
  e of restraint. Demonstration event\; no live room or registration is co

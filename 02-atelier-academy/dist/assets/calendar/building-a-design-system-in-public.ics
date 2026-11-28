@@ -4,9 +4,9 @@ PRODID:-//Web Academy//Learning Demo//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:s10@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261105T120000Z
-DTEND:20261105T133000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261124T120000Z
+DTEND:20261124T133000Z
 SUMMARY:Building a design system in public (demo)
 DESCRIPTION:A recorded build session: tokens\, components and documentati
  on as you go. Demonstration event\; no live room or registration is conn

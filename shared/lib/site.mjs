@@ -92,6 +92,17 @@ export function nav(site, R, { current = '' } = {}) {
       </div>
     </div>`;
 
+  const appearanceToggle = `<button type="button" class="appearance-toggle" role="switch" aria-checked="${site.id === 'aero'}" data-theme-toggle><span>Dark theme</span><span class="appearance-toggle__track" aria-hidden="true"></span></button>`;
+  const learnerProfile = `<div class="learner-profile" data-menu>
+    <button class="nav__link" type="button" data-menu-trigger aria-expanded="false" aria-haspopup="true" aria-label="Learner profile">${icon('user')}<span class="learner-profile__label">Profile</span>${icon('chevronDown')}</button>
+    <div class="menu-panel learner-profile__panel" data-menu-panel hidden>
+      <p class="menu-panel__title">Your learning</p>
+      <a class="menu-panel__link" href="${R}saved/">Saved courses</a>
+      <a class="menu-panel__link" href="${R}learn/${data.courses[0].slug}/">Sample classroom</a>
+      ${appearanceToggle}
+    </div>
+  </div>`;
+
   const leftItems = isCenter ? site.nav.slice(0, 4).map(link).join('') : site.nav.map(linkWithMenu).join('');
   const rightItems = isCenter ? site.nav.slice(4).map(link).join('') : '';
 
@@ -102,6 +113,7 @@ export function nav(site, R, { current = '' } = {}) {
         <ul class="nav__links nav__links--end">${rightItems}</ul>
         <div class="nav__actions">
           ${themesBtn()}
+          ${learnerProfile}
           ${languageControl(`${R}ar/${current}`)}
           ${site.loginLabel ? `<a class="btn btn--ghost btn--sm nav__login" href="${R}${site.loginHref || 'contact/'}">${site.loginLabel}</a>` : ''}
           <a class="btn btn--primary btn--sm nav__cta" href="${hrefFor(site.ctaHref)}">${site.ctaLabel}</a>
@@ -127,6 +139,7 @@ export function nav(site, R, { current = '' } = {}) {
         ${site.demo === false ? '' : `<p class="drawer__label mono">Templates</p><ul class="drawer__themes">${THEMES.map((t) => `<li><a href="${R}../../${t.dir}" ${t.id === site.id ? 'aria-current="true"' : ''}>${t.name}<small>${t.temp}</small></a></li>`).join('')}</ul>`}
       </nav>
       <div class="drawer__foot">
+        ${appearanceToggle}
         ${languageControl(`${R}ar/${current}`)}
         ${site.loginLabel ? `<a class="btn btn--ghost btn--block" href="${R}${site.loginHref || 'contact/'}">${site.loginLabel}</a>` : ''}
         <a class="btn btn--primary btn--block" href="${hrefFor(site.ctaHref)}">${site.ctaLabel}</a>
@@ -241,6 +254,7 @@ export function page(site, R, { title, desc, body, bodyClass = '', path: pagePat
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${R}assets/brand/favicon-${site.id}.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${R}assets/brand/app-icon-${site.id}.png">
+<script src="${R}assets/js/appearance.js"></script>
 <link rel="stylesheet" href="${R}assets/css/${site.id}.css">
 <link rel="preload" href="${R}assets/fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin>
 ${p.baseUrl ? `<link rel="canonical" href="${esc(p.baseUrl)}/${pagePath}">` : ''}
@@ -311,8 +325,12 @@ export async function prepareAssets({ distDir, site, themeCss, scripts, images }
     await fs.readFile(path.join(shared, 'css/base.css'), 'utf8'),
     await fs.readFile(themeCss, 'utf8'),
     await fs.readFile(path.join(shared, 'css/education.css'), 'utf8'),
-  ].join('\n');
+    await fs.readFile(path.join(shared, 'css/appearance.css'), 'utf8'),
+  ].join('\n').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim();
   await write(path.join(distDir, `assets/css/${site.id}.css`), css);
+
+  await write(path.join(distDir, 'assets/js/appearance.js'), await fs.readFile(path.join(shared, 'js/appearance.js'), 'utf8'));
+  await write(path.join(distDir, 'assets/js/ar/appearance.js'), await fs.readFile(path.join(shared, 'js/appearance.js'), 'utf8'));
 
   /* js: shared core + template extras */
   const js = [

@@ -4,9 +4,9 @@ PRODID:-//Web Academy//Learning Demo//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:s8@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261107T120000Z
-DTEND:20261107T131500Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261126T120000Z
+DTEND:20261126T131500Z
 SUMMARY:Type critique: spacing and rhythm (demo)
 DESCRIPTION:A recorded critique session on real student work\, with a spa
  cing checklist. Demonstration event\; no live room or registration is co

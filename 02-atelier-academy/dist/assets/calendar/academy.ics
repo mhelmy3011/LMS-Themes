@@ -4,9 +4,9 @@ PRODID:-//Web Academy//Learning Demo//EN
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:s1@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261110T120000Z
-DTEND:20261110T133000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261129T120000Z
+DTEND:20261129T133000Z
 SUMMARY:Critique night: portfolio reviews (demo)
 DESCRIPTION:Live feedback on six student portfolios\, with a repeatable r
  eview framework you can use on your own work. Demonstration event\; no l
@@ -14,9 +14,9 @@ DESCRIPTION:Live feedback on six student portfolios\, with a repeatable r
 END:VEVENT
 BEGIN:VEVENT
 UID:s2@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261111T120000Z
-DTEND:20261111T130000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261130T120000Z
+DTEND:20261130T130000Z
 SUMMARY:Interface teardown: three banks\, one flow (demo)
 DESCRIPTION:We take apart three account-opening flows and rebuild the dec
  ision points live. Demonstration event\; no live room or registration is
@@ -24,9 +24,9 @@ DESCRIPTION:We take apart three account-opening flows and rebuild the dec
 END:VEVENT
 BEGIN:VEVENT
 UID:s3@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261112T120000Z
-DTEND:20261112T131500Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261201T120000Z
+DTEND:20261201T131500Z
 SUMMARY:Accessibility clinic: focus and keyboard (demo)
 DESCRIPTION:Bring a component. We will make it keyboard-complete together
  \, live. Demonstration event\; no live room or registration is connected
@@ -34,9 +34,9 @@ DESCRIPTION:Bring a component. We will make it keyboard-complete together
 END:VEVENT
 BEGIN:VEVENT
 UID:s4@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261109T115000Z
-DTEND:20261109T132000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261128T115000Z
+DTEND:20261128T132000Z
 SUMMARY:Motion timing workshop (demo)
 DESCRIPTION:A hands-on session on easing\, choreography and the disciplin
  e of restraint. Demonstration event\; no live room or registration is co
@@ -44,9 +44,9 @@ DESCRIPTION:A hands-on session on easing\, choreography and the disciplin
 END:VEVENT
 BEGIN:VEVENT
 UID:s5@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261114T120000Z
-DTEND:20261114T130000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261203T120000Z
+DTEND:20261203T130000Z
 SUMMARY:Data storytelling: from chart to argument (demo)
 DESCRIPTION:How to move an audience from numbers to a decision without mi
  sleading them. Demonstration event\; no live room or registration is con
@@ -54,9 +54,9 @@ DESCRIPTION:How to move an audience from numbers to a decision without mi
 END:VEVENT
 BEGIN:VEVENT
 UID:s6@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261115T120000Z
-DTEND:20261115T131500Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261204T120000Z
+DTEND:20261204T131500Z
 SUMMARY:How to price a project without guessing (demo)
 DESCRIPTION:A live walkthrough of three real proposals\, including the on
  es that lost. Demonstration event\; no live room or registration is conn
@@ -64,18 +64,18 @@ DESCRIPTION:A live walkthrough of three real proposals\, including the on
 END:VEVENT
 BEGIN:VEVENT
 UID:s7@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261116T120000Z
-DTEND:20261116T130000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261205T120000Z
+DTEND:20261205T130000Z
 SUMMARY:Cohort design office hours (demo)
 DESCRIPTION:Open office hours for anyone designing or running a cohort. D
  emonstration event\; no live room or registration is connected.
 END:VEVENT
 BEGIN:VEVENT
 UID:s8@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261107T120000Z
-DTEND:20261107T131500Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261126T120000Z
+DTEND:20261126T131500Z
 SUMMARY:Type critique: spacing and rhythm (demo)
 DESCRIPTION:A recorded critique session on real student work\, with a spa
  cing checklist. Demonstration event\; no live room or registration is co
@@ -83,18 +83,18 @@ DESCRIPTION:A recorded critique session on real student work\, with a spa
 END:VEVENT
 BEGIN:VEVENT
 UID:s9@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261106T120000Z
-DTEND:20261106T130000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261125T120000Z
+DTEND:20261125T130000Z
 SUMMARY:Illustration briefs that hold up (demo)
 DESCRIPTION:How to turn a vague brief into a visual argument\, recorded l
  ive. Demonstration event\; no live room or registration is connected.
 END:VEVENT
 BEGIN:VEVENT
 UID:s10@webacademy.example
-DTSTAMP:20261109T095401Z
-DTSTART:20261105T120000Z
-DTEND:20261105T133000Z
+DTSTAMP:20261128T224218Z
+DTSTART:20261124T120000Z
+DTEND:20261124T133000Z
 SUMMARY:Building a design system in public (demo)
 DESCRIPTION:A recorded build session: tokens\, components and documentati
  on as you go. Demonstration event\; no live room or registration is conn

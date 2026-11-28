@@ -1,0 +1,76 @@
+/* Shared appearance layer, deliberately last: independent of language/route. */
+.learner-profile { position:relative; flex:none; }
+.learner-profile > button { display:flex; align-items:center; gap:6px; }
+.learner-profile__panel.menu-panel { inset-inline-start:auto; inset-inline-end:0; translate:none; transform:none; min-width:240px; max-width:calc(100vw - 32px); }
+.appearance-toggle { display:flex; align-items:center; justify-content:space-between; gap:20px; inline-size:100%; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--ink); text-align:start; font:inherit; font-size:.875rem; cursor:pointer; }
+.appearance-toggle__track { display:block; flex:none; inline-size:38px; block-size:22px; border:1px solid var(--ink-2); border-radius:20px; background:var(--surface-alt); padding:3px; }
+.appearance-toggle__track::after { content:""; display:block; inline-size:14px; block-size:14px; border-radius:50%; background:var(--ink-2); transition:translate 160ms ease; }
+[aria-checked="true"] .appearance-toggle__track { background:#c8f560; border-color:#c8f560; }
+[aria-checked="true"] .appearance-toggle__track::after { background:#012a5d; translate:16px; }
+[dir="rtl"] [aria-checked="true"] .appearance-toggle__track::after { translate:-16px; }
+.no-js .appearance-toggle { display:none; }
+@media (max-width:1250px) { .learner-profile__label { display:none; } }
+@media (max-width:1119px) { .nav__actions > .learner-profile { display:none; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration:160ms; }
+@media (prefers-reduced-motion:reduce) {
+  .appearance-toggle__track::after { transition:none; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none; }
+}
+
+html[data-color-mode="dark"] {
+  color-scheme:dark;
+  --bg:#0b1628; --surface:#132238; --surface-alt:#1c304b;
+  --ink:#edf4ff; --ink-2:#c3d3eb; --ink-3:#a8bddb;
+  --line:#3b506d; --line-2:#4b6485; --edu-paper:#132238; --edu-muted:#c3d3eb;
+  --focus:#c8f560; --focus-halo:#0b1628;
+  --shadow-soft:0 12px 32px -16px #0008;
+  --shadow-card:0 18px 40px -24px #000a;
+}
+/* Local section tokens must not restore light text/background combinations. */
+html[data-color-mode="dark"] :is(.section--ice,.section--light,.footer) {
+  --ink:#edf4ff; --ink-2:#c3d3eb; --ink-3:#a8bddb; --line:#3b506d;
+}
+html[data-color-mode="dark"] body { background:var(--bg); color:var(--ink); }
+html[data-color-mode="dark"] :is(.nav,.nav.is-stuck,.drawer,.drawer__head,.drawer__foot,.menu-panel,.switcher__panel,.switcher__btn,.card,.quote-card,.value-card,.plan,.buy-panel,.search-inline,.input,.select,.textarea,.row,.step,.edu-lab__panels,.edu-experience,.footer,.rail__btn) { background:var(--surface); color:var(--ink); border-color:var(--line); }
+html[data-color-mode="dark"] :is(.page-head,.course-hero,.section--ice,.section--light,.cta-band:not(.cta-band--dark),.hero__float,.hero__float--badge,.hero__stat,.bento__item:not(.bento__item--photo):not(.bento__item--mid):not(.bento__item--deep),.step__icon,.compare thead th:first-child,.compare tbody th,.edu-project-brief > div:first-child,.edu-lesson-art,.edu-gallery .edu-scene) { background:var(--surface-alt); color:var(--ink); }
+html[data-color-mode="dark"] :is(h1,h2,h3,h4,.brand__word,.brand__chip,.card__title,.card__title a,.prose a,.btn--quiet,.step__n,.step__icon,.card__badge,.hero__float--badge .ic,.buy-panel__list .ic,.plan__list .ic,.value-card__icon,.footer__tag) { color:var(--ink); }
+html[data-color-mode="dark"] :is(.brand__chip,.chip:not(.chip--lime):not(.chip--solid),.value-card__icon,.path-card__icon,.menu-panel__link:hover,.themes__item:hover,.themes__item.is-current) { background:var(--surface-alt); color:var(--ink); }
+html[data-color-mode="dark"] :is(.nav__link,.nav__burger,.drawer__close,.label,.field__hint,.small,.meta,.search-inline input,.edu-lab__step[aria-selected="true"] small) { color:var(--ink-2); }
+html[data-color-mode="dark"] :is(.input,.select,.textarea) { color:var(--ink); background:var(--surface); }
+html[data-color-mode="dark"] :is(input,select,textarea,progress) { accent-color:#c8f560; }
+html[data-color-mode="dark"] .edu-lesson-progress progress::-webkit-progress-value { background:#c8f560; }
+html[data-color-mode="dark"] .edu-lab__step[aria-selected="true"] { background:var(--surface-alt); color:var(--ink); border-color:#8db8ff; }
+html[data-color-mode="dark"] .plan--hl { background:var(--surface-alt); color:var(--ink); border-color:#c8f560; }
+html[data-color-mode="dark"] .plan--hl :is(.plan__tag,.plan__fee span,.plan__list .tick) { color:var(--ink); }
+html[data-color-mode="dark"] .brand__mark { filter:brightness(0) invert(1); }
+html[data-color-mode="dark"] .btn--ghost { color:var(--ink); border-color:var(--line); }
+html[data-color-mode="dark"] .btn--ghost:hover { color:#fff; background:#14427f; }
+/* Artwork is intentionally not inverted: its ink and paper are authored together. */
+
+/* Aero starts dark; an explicit light preference also has a real light canvas. */
+html[data-color-mode="light"] { color-scheme:light; }
+html[data-theme="aero"][data-color-mode="light"] {
+  --bg:#fff; --surface:#f4f8fe; --surface-alt:#eaf1fb; --edu-paper:#f4f8fe;
+  --ink:#012a5d; --ink-2:#14427f; --ink-3:#14427f; --line:#bccce0;
+  --focus:#012a5d; --focus-halo:#fff;
+}
+html[data-theme="aero"][data-color-mode="light"] :is(.nav,.drawer,.menu-panel,.card,.input,.select,.textarea,.search-inline,.edu-experience,.edu-lab__step,.edu-lab__panels) { background:var(--surface); color:var(--ink); }
+html[data-theme="aero"][data-color-mode="light"] :is(h1,h2,h3,h4,.card__title,.card__title a,.search-inline input) { color:var(--ink); }
+html[data-theme="aero"][data-color-mode="light"] .brand__mark { filter:brightness(0) saturate(100%); }
+html[data-theme="aero"][data-color-mode="light"] .input::placeholder,
+html[data-theme="aero"][data-color-mode="light"] .textarea::placeholder { color:#14427f !important; }
+/* Keep explicit inverse sections readable in either mode. */
+html[data-theme="aero"][data-color-mode="light"] :is(.footer,.section--dark,.section--deep,.section--navy,.night,.stage,.cta-band--dark) { --ink:#fff; --ink-2:#eaf1fb; --ink-3:#8db8ff; color:#fff; }
+html[data-color-mode="dark"] .field__error { color:#ffb3b7; }
+html[data-color-mode="dark"] .form-error-summary { color:#ffd9db; background:rgba(180,35,42,.16); border-color:#e07a80; }
+html[data-color-mode="dark"] [aria-invalid="true"] { border-color:#e07a80; }
+html[data-theme="aero"][data-color-mode="light"] :is(.brand__word,.nav__burger,.drawer__close,.drawer__link,.menu-panel__label,.themes__text strong,.themes__all,.acc__btn,.prose a,.btn--ghost) { color:var(--ink); }
+html[data-theme="aero"][data-color-mode="light"] .field__error { color:#b4232a; }
+html[data-theme="aero"][data-color-mode="light"] .form-error-summary { color:#7c171c; background:#fdf3f3; border-color:#b4232a; }
+html[data-color-mode="dark"] .card__badge { background:var(--surface-alt); color:var(--ink); }
+html[data-color-mode="dark"] :is(.aside,.reading__aside,.course-aside) { background:var(--surface-alt); color:var(--ink); }
+html[data-theme="aero"][data-color-mode="dark"] .nav__link[aria-current="page"] { color:#001a3d; }
+html[data-color-mode="dark"] :is(.statband__card,.cat-tile) { background:var(--surface); color:var(--ink); }
+html[data-color-mode="dark"] :is(.step__num,.faculty__img .chip,.voice,.trio__item,.trust,.start__panel) { background:var(--surface-alt); color:var(--ink); }
+html[data-color-mode="dark"] .aside > .edu-text-link { color:var(--ink); }
+html[data-color-mode="dark"] .trust__row li { color:var(--ink-2); }

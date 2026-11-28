@@ -49,6 +49,18 @@ Local Noto Sans Arabic provides connected Arabic type. Arabic SVG labels are pre
 
 See [localization and release maintenance](docs/I18N.md) for content editing, shaping/PDF export, language routing and verification.
 
+## Learner appearance and performance
+
+Every academy page now shares a **Profile → Dark theme** switch (**الملف الشخصي → المظهر الداكن**). On mobile the same switch is in the navigation drawer. This is a local learner menu, not an authenticated account or a new dashboard backend.
+
+- Applies to all 724 English/Arabic academy-shell routes across the four themes, including saved courses, sample classrooms, discovery/detail pages, forms and error pages.
+- A tiny same-origin script restores `wa-color-mode` before CSS loads to avoid a light flash. Explicit light/dark choices persist across themes, languages and tabs; blocked storage falls back to an in-memory choice. Without a saved choice, the OS dark preference is respected; Aero retains its original dark default.
+- Supported browsers use a short View Transition crossfade; other browsers switch immediately without layout animation. Reduced-motion users get an immediate change. Switches expose their state with native keyboard-operable buttons and `role="switch"`.
+- Shared semantic surfaces cover menus, drawers, cards, lessons, forms, validation and tables. Authored illustrations, palette specimens and printable/downloadable documents retain their original artwork colours; they are not inverted.
+- CSS comments/whitespace are stripped during the build. Catalogue text/metadata is indexed once, filtering does not detach cards, sorting only reorders when changed, dropdown events are delegated, carousel updates are frame-coalesced, and tab panels are cached.
+
+Run `npm test` for exhaustive shell/asset/localization checks, and `npm run test:appearance` with the preview running for bilingual browser, contrast, keyboard, mobile, persistence, cross-tab, blocked-storage and filter-mutation regressions. Optional browser dependencies are the same as `test:browser` (see below). See [appearance verification](docs/APPEARANCE.md) for scope and recorded lab results.
+
 ## Academy / creator presets
 
 The same four themes support both presentations; these are not eight separate themes.

@@ -20,6 +20,9 @@ const PALETTE = new Set([
   'b4232a', '8e1b21', 'fdf3f3', '7c171c', 'ffc9c9', '999999',
   /* dark-ground semantic error ramp (Aero) — cannot be brand colours */
   'e07a80', 'ffd9db', 'ffb3b7',
+  /* Shared dark appearance: navy-derived surfaces and accessible text. */
+  '0b1628', '132238', '1c304b', 'edf4ff', 'c3d3eb', 'a8bddb',
+  '3b506d', '4b6485', '0008', '000a', 'bccce0',
 ]);
 const TINTS_OK = /^(transparent|currentcolor|inherit|none|#fff|#000)$/i;
 
@@ -121,9 +124,9 @@ async function checkTemplate(dir) {
     if (bad.length) warnings.push(`${path.basename(cssFile)}: colours outside the locked palette → ${bad.map((b) => '#' + b).join(', ')}`);
   }
 
-  const jsFile = files.find((f) => f.endsWith('.js'));
+  const jsFile = files.find((f) => f.endsWith(`/assets/js/${path.basename(dir).split('-')[1]}.js`));
   let jsGz = 0;
-  if (jsFile) jsGz = gz(await fs.readFile(jsFile));
+  if (jsFile) jsGz = gz(await fs.readFile(jsFile)) + gz(await fs.readFile(path.join(path.dirname(jsFile), 'appearance.js')));
 
   const family=path.basename(dir).split('-')[1];
   const cssBudget=family==='folio'?24:30,jsBudget=({nova:45,atelier:30,aero:42,folio:30})[family]||30;

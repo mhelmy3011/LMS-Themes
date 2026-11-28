@@ -532,7 +532,7 @@ const liveIndex = () => {
               <a class="faculty" href="${s.slug}/">
                 <div class="faculty__img" style="aspect-ratio:16/9;position:relative">
                   <img src="../assets/img/cover-c${(i % 8) + 1}.svg" alt="" width="800" height="450" loading="lazy">
-                  <span class="chip" style="position:absolute;inset-block-end:10px;inset-inline-start:10px;background:#fff">${s.durationMin} min</span>
+                  <span class="chip" style="position:absolute;inset-block-end:10px;inset-inline-start:10px;background:var(--surface)">${s.durationMin} min</span>
                 </div>
                 <p class="faculty__name" style="font-size:1.0625rem">${esc(s.title)}</p>
                 <p class="faculty__role">${esc(s.mentor)} · ${new Date(s.startsAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</p>
